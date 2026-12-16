@@ -1,15 +1,1 @@
 
-That's a valid concern. I identified a similar gap during my review of the ABAC configuration.
-
-The repository-level YAML defines ownership and resource mappings, but the YAML itself does not provide a security boundary.
-
-We should ensure that:
-
-- `.langsmith/abac.yaml` changes require mandatory CODEOWNERS approval and protected branch controls.
-- Ownership changes are independently validated before synchronization.
-- Developers cannot assign themselves as use case leads without authorized approval.
-- All access policy changes are audited.
-- Actual authorization is enforced at the LangSmith resource and API levels.
- could you confirm whether these controls are already implemented in the current ABAC synchronization workflow?
-
-Thanks.
