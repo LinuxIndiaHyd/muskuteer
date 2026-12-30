@@ -6,8 +6,6 @@ SELECT
     'UNKNOWN_SERVICE'
   ) AS service_name,
 
-  name AS span_name,
-
   COUNT(DISTINCT trace_id) AS total_traces,
 
   COUNT(*) AS total_spans
@@ -20,10 +18,6 @@ WHERE
     CURRENT_TIMESTAMP(), INTERVAL 7 DAY
   )
 
-GROUP BY
-  service_name,
-  span_name
+GROUP BY service_name
 
-ORDER BY total_spans DESC
-
-LIMIT 100;
+ORDER BY total_spans DESC;
