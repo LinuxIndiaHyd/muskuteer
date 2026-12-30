@@ -1,44 +1,12 @@
 SELECT
 
   COALESCE(
-    JSON_VALUE(resource.attributes, '$."cloud.platform"'),
-    JSON_VALUE(attributes, '$."cloud.platform"'),
-    'UNIDENTIFIED'
-  ) AS platform,
-
-  COALESCE(
-    JSON_VALUE(resource.attributes, '$."k8s.cluster.name"'),
-    JSON_VALUE(attributes, '$."k8s.cluster.name"'),
-    'UNIDENTIFIED'
-  ) AS cluster_name,
-
-  COALESCE(
     JSON_VALUE(resource.attributes, '$."service.name"'),
     JSON_VALUE(attributes, '$."service.name"'),
-    'UNIDENTIFIED'
+    'UNKNOWN_SERVICE'
   ) AS service_name,
 
   name AS span_name,
-
-  COUNT(DISTINCT JSON_VALUE(
-    attributes, '$.tenant_id'
-  )) AS unique_tenants,
-
-  COUNT(DISTINCT JSON_VALUE(
-    attributes, '$.assistant_id'
-  )) AS unique_assistants,
-
-  COUNT(DISTINCT JSON_VALUE(
-    attributes, '$.run_id'
-  )) AS unique_runs,
-
-  COUNT(DISTINCT JSON_VALUE(
-    attributes, '$.deployment_id'
-  )) AS unique_deployments,
-
-  COUNT(DISTINCT JSON_VALUE(
-    attributes, '$.listener_id'
-  )) AS unique_listeners,
 
   COUNT(DISTINCT trace_id) AS total_traces,
 
@@ -53,10 +21,9 @@ WHERE
   )
 
 GROUP BY
-  platform,
-  cluster_name,
   service_name,
   span_name
 
-ORDER BY
-  total_spans DESC;
+ORDER BY total_spans DESC
+
+LIMIT 100;
